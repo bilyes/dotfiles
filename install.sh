@@ -46,6 +46,14 @@ ensure_clone() {
     fi
 }
 
+# Detect Omarchy (Linux desktop environment). Its own config owns ~/.config/hypr,
+# so the dotfiles hypr directory is not linked wholesale there; only the
+# overrides in hypr/omarchy/ are linked into it.
+omarchy=false
+if [[ "$(uname -s)" == "Linux" && -d /usr/share/omarchy ]]; then
+    omarchy=true
+fi
+
 # Preflight
 for cmd in git zsh nvim tmux fzf fd; do
     command -v "$cmd" > /dev/null || die "missing dependency: $cmd"
@@ -53,7 +61,13 @@ done
 [[ -d $ZSH_CUSTOM ]] || die "oh-my-zsh not found at $ZSH_CUSTOM; install it, or run ZSH_CUSTOM=/path/to/its/custom $0"
 case "$(uname -s)" in
     Darwin) os_configs=(aerospace) ;;
-    Linux) os_configs=(hypr noctalia uwsm) ;;
+    Linux)
+        if $omarchy; then
+            os_configs=(noctalia uwsm)
+        else
+            os_configs=(hypr noctalia uwsm)
+        fi
+        ;;
     *) die "unsupported OS: $(uname -s)" ;;
 esac
 
@@ -61,6 +75,17 @@ esac
 for dir in git nvim tmux kitty opencode zsh "${os_configs[@]}"; do
     ensure_link "$DOTFILES/$dir" "$CONFIG_HOME/$dir"
 done
+# On Omarchy, ~/.config/hypr is owned by Omarchy itself; link only the
+# personal overrides stored in dotfiles/hypr/omarchy/ so new files added there
+# are picked up automatically on the next run.
+if $omarchy && [[ -d "$DOTFILES/hypr/omarchy" ]]; then
+    mkdir -p "$CONFIG_HOME/hypr"
+    for src in "$DOTFILES/hypr/omarchy"/*; do
+        [[ -f "$src" ]] || continue
+        ensure_link "$src" "$CONFIG_HOME/hypr/${src##*/}"
+    done
+fi
+
 # Scripts go in ~/.local/bin, the spec's place for user executables. Other tools install there
 # too, so only a missing file or a link into this repo gets replaced; anything else is skipped.
 for script in "$DOTFILES"/scripts/*; do
