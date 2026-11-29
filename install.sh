@@ -63,7 +63,7 @@ case "$(uname -s)" in
     Darwin) os_configs=(aerospace) ;;
     Linux)
         if $omarchy; then
-            os_configs=(noctalia uwsm)
+            os_configs=(uwsm)
         else
             os_configs=(hypr noctalia uwsm)
         fi
