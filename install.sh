@@ -126,6 +126,8 @@ fi
 # tmux plugins (no-op unless the active tmux config initializes TPM)
 if grep -qs 'plugins/tpm/tpm' "$CONFIG_HOME/tmux/tmux.conf" 2>/dev/null; then
     ensure_clone https://github.com/tmux-plugins/tpm "$CONFIG_HOME/tmux/plugins/tpm"
+    # Source into any running (possibly stale) server so TPM's env var is set.
+    tmux source-file "$CONFIG_HOME/tmux/tmux.conf" >/dev/null 2>&1 || tmux start-server >/dev/null 2>&1 || true
     "$CONFIG_HOME/tmux/plugins/tpm/bin/install_plugins"
 fi
 # Neovim installs missing plugins at their lazy-lock.json versions while starting up;
