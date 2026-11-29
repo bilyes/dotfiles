@@ -58,6 +58,9 @@ fi
 for cmd in git zsh nvim tmux fzf fd; do
     command -v "$cmd" > /dev/null || die "missing dependency: $cmd"
 done
+if [[ "$(uname -s)" == "Linux" ]]; then
+    command -v yay > /dev/null || die "missing dependency: yay"
+fi
 [[ -d $ZSH_CUSTOM ]] || die "oh-my-zsh not found at $ZSH_CUSTOM; install it, or run ZSH_CUSTOM=/path/to/its/custom $0"
 case "$(uname -s)" in
     Darwin) os_configs=(aerospace) ;;
@@ -84,6 +87,11 @@ if $omarchy && [[ -d "$DOTFILES/hypr/omarchy" ]]; then
         [[ -f "$src" ]] || continue
         ensure_link "$src" "$CONFIG_HOME/hypr/${src##*/}"
     done
+fi
+
+# Install the Bibata cursor theme uwsm/env references (Bibata-Modern-Classic).
+if [[ "$(uname -s)" == "Linux" ]]; then
+    yay -S --needed --noconfirm bibata-cursor-theme-bin || die "failed to install bibata-cursor-theme-bin"
 fi
 
 # Scripts go in ~/.local/bin, the spec's place for user executables. Other tools install there
