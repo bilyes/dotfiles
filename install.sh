@@ -123,9 +123,11 @@ if ! grep -qsF zsh/zshrc "$HOME/.zshrc"; then
     echo "wrote $HOME/.zshrc$note"
 fi
 
-# tmux and Neovim plugins (no-ops when already installed)
-ensure_clone https://github.com/tmux-plugins/tpm "$CONFIG_HOME/tmux/plugins/tpm"
-"$CONFIG_HOME/tmux/plugins/tpm/bin/install_plugins"
+# tmux plugins (no-op unless the active tmux config initializes TPM)
+if grep -qs 'plugins/tpm/tpm' "$CONFIG_HOME/tmux/tmux.conf" 2>/dev/null; then
+    ensure_clone https://github.com/tmux-plugins/tpm "$CONFIG_HOME/tmux/plugins/tpm"
+    "$CONFIG_HOME/tmux/plugins/tpm/bin/install_plugins"
+fi
 # Neovim installs missing plugins at their lazy-lock.json versions while starting up;
 # exit non-zero if a plugin is still missing (failed clone) or its install errored.
 nvim --headless "+lua
