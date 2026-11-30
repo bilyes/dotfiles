@@ -29,3 +29,25 @@ for workspace = 1, 10 do
         hl.dsp.window.move({ workspace = tostring(workspace) })
     )
 end
+
+-- Firefox (carried over from native config).
+o.bind("SUPER + B", "Firefox", { launch = "firefox" })
+
+-- Toggle floating + center (carried over).
+o.rebind("SUPER + SHIFT + SPACE", "Toggle floating", hl.dsp.window.float({ action = "toggle" }))
+o.bind("SUPER + SHIFT + SPACE", "Center window", hl.dsp.window.center())
+
+-- Scratchpad (native uses special:magic).
+o.bind("SUPER + BACKSLASH", "Scratchpad", hl.dsp.workspace.toggle_special("magic"))
+o.bind("SUPER + SHIFT + BACKSLASH", "Move window to scratchpad", hl.dsp.window.move({ workspace = "special:magic" }))
+
+-- Zoom (cursor zoom_factor).
+local function zoom(factor)
+  return function()
+    local current = factor and hl.get_config("cursor.zoom_factor") * factor or 1
+    hl.config({ cursor = { zoom_factor = math.max(1, math.min(10, current)) } })
+  end
+end
+o.bind("SUPER + SHIFT + equal", "Zoom in", zoom(1.2), { repeating = true })
+o.bind("SUPER + SHIFT + minus", "Zoom out", zoom(0.8), { repeating = true })
+o.bind("SUPER + SHIFT + 0", "Reset zoom", zoom())
