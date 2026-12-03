@@ -59,7 +59,3 @@ end
 o.rebind("SUPER + CTRL + Z", "Zoom in", zoom(1.2), { repeating = true })
 o.bind("SUPER + CTRL + SHIFT + Z", "Zoom out", zoom(0.8), { repeating = true })
 o.rebind("SUPER + CTRL + ALT + Z", "Reset zoom", zoom())
-
--- Omarchy's default hyprland.lua does not require hypr.rules, so load personal
--- window rules here without overriding hyprland.lua or looknfeel.lua.
-require("default.hypr.require_optional").module("hypr.rules")

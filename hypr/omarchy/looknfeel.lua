@@ -1,5 +1,4 @@
--- Personal window rule overrides for Omarchy.
--- Loaded from hypr/omarchy/bindings.lua (Omarchy's hyprland.lua does not require hypr.rules).
+-- Personal look'n'feel and window rule overrides for Omarchy.
 --
 -- Conditional modal/dialog float rules use hl.window_rule directly rather than o.window:
 -- o.window(..., { float = true }) records match.class in o.floating_apps.class, which would
