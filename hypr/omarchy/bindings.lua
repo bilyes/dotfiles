@@ -1,7 +1,16 @@
 -- Personal keybinding overrides for Omarchy.
 
+-- Applications
+o.bind("SUPER + B", "Browser", { omarchy = "browser" })
+o.bind("SUPER + E", "File manager", { omarchy = "files" })
+
+-- Launcher, dictation, lock, capture
 o.rebind("SUPER + SPACE", "Toggle dictation", "omarchy dictation toggle")
 o.rebind("ALT + SPACE", "Omarchy menu", "omarchy-menu toggle root")
+o.bind("XF86HomePage", "Toggle dictation", "omarchy dictation toggle", { locked = true })
+o.bind("CTRL + ALT + L", "Lock system", "omarchy-system-lock")
+o.bind("SUPER + P", "Screenshot", "omarchy-capture-screenshot")
+o.rebind("SUPER + SHIFT + P", "Extract text (OCR) from screenshot", "omarchy-capture-text")
 
 -- Window navigation (vim-style), carried over from the native Hypr config.
 o.bind("SUPER + H", "Focus left", hl.dsp.focus({ direction = "left" }))
@@ -14,6 +23,12 @@ o.bind("SUPER + SHIFT + J", "Toggle window split", hl.dsp.layout("togglesplit"))
 o.bind("SUPER + SHIFT + L", "Cycle workspace layout", "omarchy-hyprland-workspace-layout-toggle")
 o.bind("SUPER + SHIFT + K", "Keybindings", "omarchy-menu-keybindings")
 
+-- Toggle floating and center in one press (two binds run top-to-bottom; nil description
+-- keeps the centering half out of the keybindings menu).
+o.rebind("SUPER + T", "Toggle window floating/tiling", hl.dsp.window.float({ action = "toggle" }))
+o.bind("SUPER + T", nil, hl.dsp.window.center())
+
+-- Workspaces
 for workspace = 1, 10 do
     local key = tostring(workspace % 10)
 
@@ -29,3 +44,18 @@ for workspace = 1, 10 do
         hl.dsp.window.move({ workspace = tostring(workspace) })
     )
 end
+
+-- Scratchpad (targets Omarchy's special:scratchpad workspace)
+o.bind("SUPER + BACKSLASH", "Toggle scratchpad", hl.dsp.workspace.toggle_special("scratchpad"))
+o.bind("SUPER + SHIFT + BACKSLASH", "Move window to scratchpad", hl.dsp.window.move({ workspace = "special:scratchpad" }))
+
+-- Smooth multiplicative zoom (replaces Omarchy's +1 zoom and adds zoom out).
+local function zoom(factor)
+    return function()
+        local current = factor and (hl.get_config("cursor.zoom_factor") or 1) * factor or 1
+        hl.config({ cursor = { zoom_factor = math.max(1, math.min(10, current)) } }) -- allowed: 1-10
+    end
+end
+o.rebind("SUPER + CTRL + Z", "Zoom in", zoom(1.2), { repeating = true })
+o.bind("SUPER + CTRL + SHIFT + Z", "Zoom out", zoom(0.8), { repeating = true })
+o.rebind("SUPER + CTRL + ALT + Z", "Reset zoom", zoom())
