@@ -6,7 +6,7 @@ o.bind("SUPER + E", "File manager", { omarchy = "files" })
 
 -- Launcher, dictation, lock, capture
 o.rebind("SUPER + SPACE", "Toggle dictation", "omarchy dictation toggle")
-o.rebind("ALT + SPACE", "Omarchy menu", "omarchy-menu toggle root")
+o.rebind("ALT + SPACE", "Omarchy menu", { menu = "root" })
 o.bind("XF86HomePage", "Toggle dictation", "omarchy dictation toggle", { locked = true })
 o.bind("CTRL + ALT + L", "Lock system", "omarchy-system-lock")
 o.rebind("SUPER + P", "Screenshot", "omarchy-capture-screenshot")
@@ -21,7 +21,7 @@ o.rebind("SUPER + K", "Focus up", hl.dsp.focus({ direction = "up" }))
 -- Preserve Omarchy actions displaced by the rebinds above.
 o.bind("SUPER + SHIFT + J", "Toggle window split", hl.dsp.layout("togglesplit"))
 o.bind("SUPER + SHIFT + L", "Cycle workspace layout", "omarchy-hyprland-workspace-layout-toggle")
-o.bind("SUPER + SHIFT + K", "Keybindings", "omarchy-menu-keybindings")
+o.bind("SUPER + SHIFT + K", "Keybindings", { menu = "learn.keybindings" })
 
 -- Toggle floating and center in one press (two binds run top-to-bottom; nil description
 -- keeps the centering half out of the keybindings menu).
