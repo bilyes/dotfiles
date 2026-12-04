@@ -107,19 +107,11 @@ end)
 o.window("^(qalculate-gtk)$", { float = true })
 
 -- Picture-in-Picture: stay on the workspace where it was created.
--- Anonymous rules evaluate after named ones, and Omarchy's pip rules are
--- anonymous and load earlier, so these later anonymous rules override
--- their pin = true.
+-- Anonymous rules evaluate after named ones, and Omarchy's pip rule is
+-- anonymous and loads earlier, so this later anonymous rule overrides
+-- its pin = true.
 hl.window_rule({
     match = { tag = "pip" },
-    float = true,
-    pin = false,
-    keep_aspect_ratio = false,
-})
-
--- Google Meet PiP uses a meeting title instead of "Picture-in-Picture".
-hl.window_rule({
-    match = { title = "^Meet - .+" },
     float = true,
     pin = false,
     keep_aspect_ratio = false,
