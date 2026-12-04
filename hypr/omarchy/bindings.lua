@@ -9,7 +9,7 @@ o.rebind("SUPER + SPACE", "Toggle dictation", "omarchy dictation toggle")
 o.rebind("ALT + SPACE", "Omarchy menu", "omarchy-menu toggle root")
 o.bind("XF86HomePage", "Toggle dictation", "omarchy dictation toggle", { locked = true })
 o.bind("CTRL + ALT + L", "Lock system", "omarchy-system-lock")
-o.bind("SUPER + P", "Screenshot", "omarchy-capture-screenshot")
+o.rebind("SUPER + P", "Screenshot", "omarchy-capture-screenshot")
 o.rebind("SUPER + SHIFT + P", "Extract text (OCR) from screenshot", "omarchy-capture-text")
 
 -- Window navigation (vim-style), carried over from the native Hypr config.
@@ -35,13 +35,13 @@ for workspace = 1, 10 do
     o.rebind(
         "CTRL + " .. key,
         "Switch to workspace " .. workspace,
-        hl.dsp.focus({ workspace = tostring(workspace) })
+        o.workspaces.focus(workspace)
     )
 
     o.rebind(
         "CTRL + SHIFT + " .. key,
         "Move window to workspace " .. workspace,
-        hl.dsp.window.move({ workspace = tostring(workspace) })
+        o.workspaces.move_window(workspace)
     )
 end
 
@@ -59,3 +59,14 @@ end
 o.rebind("SUPER + CTRL + Z", "Zoom in", zoom(1.2), { repeating = true })
 o.bind("SUPER + CTRL + SHIFT + Z", "Zoom out", zoom(0.8), { repeating = true })
 o.rebind("SUPER + CTRL + ALT + Z", "Reset zoom", zoom())
+
+-- flea --default: begin. Written by `flea --default`; `flea --default off` removes the block whole.
+hl.unbind("SUPER + SHIFT + F")
+o.bind("SUPER + SHIFT + F", "File manager", { launch = 'flea --gui' })
+hl.unbind("SUPER + ALT + SHIFT + F")
+o.bind("SUPER + ALT + SHIFT + F", "File manager (cwd)", { launch = 'flea --gui "$(omarchy-cmd-terminal-cwd)"' })
+-- flea --default: end.
+
+-- flea --picker: begin. Written by `flea --picker`; `flea --picker off` removes the block whole.
+o.window("com.thisisgm.flea.picker", { tag = "+floating-window" })
+-- flea --picker: end.
