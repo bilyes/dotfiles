@@ -6,7 +6,7 @@
   "keybinds": {
     "app.exit": "ctrl+c,<leader>q",
     "session.timeline": "none",
-    "session.delete": "none",
+    "session.delete": "ctrl+d",
     "stash.delete": "none",
     "session.line.up": "ctrl+p",
     "session.line.down": "ctrl+n",
