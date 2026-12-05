@@ -9,7 +9,7 @@ return {
     keys = {
         { '<leader>gs',  function() vim.cmd.Git() end,                          desc = 'Git status' },
         { '<leader>ggp', function() vim.cmd.Git('push') end,                    desc = 'Git push' },
-        { '<leader>gpf', function() vim.cmd.Git('push --force-with-lease') end, desc = 'Git push force' },
+        { '<leader>gpf', function() vim.cmd.Git('push -f') end, desc = 'Git push force' },
         { '<leader>ggl', function() vim.cmd.Git('pull') end,                    desc = 'Git pull' },
         -- Not silent: it leaves the command half-typed, which silent would hide until the first key
         { '<leader>gcob', ':G checkout -b ', desc = 'Git checkout new branch' },
