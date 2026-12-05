@@ -104,6 +104,11 @@ hl.window_rule({
   workspace = "6",
   no_initial_focus = true,
 })
+-- Float Tor about windows
+hl.window_rule({
+  match = { class = "^(Tor Browser)", title = "^(About Tor Browser)$" },
+  float = true,
+})
 
 hl.window_rule({
   match = { class = "^(qalculate-gtk)$" },
