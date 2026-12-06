@@ -97,9 +97,10 @@ if $omarchy && [[ -d "$DOTFILES/omarchy/hooks" ]]; then
         rel="${src#"$DOTFILES/omarchy/hooks/"}"
         ensure_link "$src" "$CONFIG_HOME/omarchy/hooks/$rel"
     done
-    if [[ -x "$CONFIG_HOME/omarchy/hooks/theme-set.d/tmux-bar" ]]; then
-        "$CONFIG_HOME/omarchy/hooks/theme-set.d/tmux-bar" || true
-    fi
+    for hook in "$DOTFILES"/omarchy/hooks/theme-set.d/*; do
+        [[ -x "$hook" ]] || continue
+        "$CONFIG_HOME/omarchy/hooks/theme-set.d/${hook##*/}" || true
+    done
 fi
 
 # Install the Bibata cursor theme uwsm/env references (Bibata-Modern-Classic).
