@@ -89,17 +89,12 @@ if $omarchy && [[ -d "$DOTFILES/hypr/omarchy" ]]; then
     done
 fi
 
-# On Omarchy, install hooks into ~/.config/omarchy/hooks/ and generate
-# derived theme files so they exist before the next theme switch.
+# On Omarchy, install hooks into ~/.config/omarchy/hooks/.
 if $omarchy && [[ -d "$DOTFILES/omarchy/hooks" ]]; then
     for src in "$DOTFILES"/omarchy/hooks/*.d/*; do
         [[ -f "$src" ]] || continue
         rel="${src#"$DOTFILES/omarchy/hooks/"}"
         ensure_link "$src" "$CONFIG_HOME/omarchy/hooks/$rel"
-    done
-    for hook in "$DOTFILES"/omarchy/hooks/theme-set.d/*; do
-        [[ -x "$hook" ]] || continue
-        "$CONFIG_HOME/omarchy/hooks/theme-set.d/${hook##*/}" || true
     done
 fi
 
