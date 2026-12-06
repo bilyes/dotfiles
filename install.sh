@@ -89,6 +89,15 @@ if $omarchy && [[ -d "$DOTFILES/hypr/omarchy" ]]; then
     done
 fi
 
+# On Omarchy, install hooks into ~/.config/omarchy/hooks/.
+if $omarchy && [[ -d "$DOTFILES/omarchy/hooks" ]]; then
+    for src in "$DOTFILES"/omarchy/hooks/*.d/*; do
+        [[ -f "$src" ]] || continue
+        rel="${src#"$DOTFILES/omarchy/hooks/"}"
+        ensure_link "$src" "$CONFIG_HOME/omarchy/hooks/$rel"
+    done
+fi
+
 # Install the Bibata cursor theme uwsm/env references (Bibata-Modern-Classic).
 if [[ "$(uname -s)" == "Linux" ]]; then
     yay -S --needed --noconfirm bibata-cursor-theme-bin || die "failed to install bibata-cursor-theme-bin"

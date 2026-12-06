@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Generate a tmux status-bar palette from the current Omarchy theme and source it.
+set -Eeuo pipefail
+
+colors_file="${XDG_STATE_HOME:-$HOME/.local/state}/omarchy/current/theme/colors.toml"
+config_home="${XDG_CONFIG_HOME:-$HOME/.config}"
+out="$config_home/tmux/themes/omarchy.conf"
+
+[[ -f "$colors_file" ]] || exit 0
+command -v omarchy-theme-color >/dev/null 2>&1 || exit 0
+
+get() {
+  omarchy-theme-color --file "$colors_file" "$1" 2>/dev/null || true
+}
+
+background=$(get background); : "${background:=$(get color0)}"
+foreground=$(get foreground); : "${foreground:=$(get color7)}"
+accent=$(get accent);         : "${accent:=$(get blue)}"
+muted=$(get muted);           : "${muted:=$(get bright_black)}"
+selection=$(get selection_background); : "${selection:=$background}"
+red=$(get red);               : "${red:=$(get color1)}"
+yellow=$(get yellow);         : "${yellow:=$(get color3)}"
+magenta=$(get magenta);       : "${magenta:=$(get color5)}"
+
+mkdir -p "$(dirname "$out")"
+cat >"$out" <<EOF
+# vim:set ft=tmux:
+# Generated from the current Omarchy theme by omarchy/hooks/theme-set.d/tmux-bar.
+# Maps Omarchy colors to the @bar_* roles used by tmux/status/bar.conf.
+set -g @bar_palette "omarchy"
+
+set -g @bar_bg "$background"
+set -g @bar_surface "$selection"
+set -g @bar_surface_strong "$selection"
+set -g @bar_text "$foreground"
+set -g @bar_text_dim "$muted"
+set -g @bar_muted "$selection"
+set -g @bar_on_muted "$muted"
+set -g @bar_accent "$accent"
+set -g @bar_on_accent "$background"
+set -g @bar_highlight "$magenta"
+set -g @bar_on_highlight "$background"
+set -g @bar_notice "$yellow"
+set -g @bar_on_notice "$background"
+set -g @bar_alert "$red"
+set -g @bar_on_alert "$background"
+EOF
+
+# Apply to running tmux server.
+if command -v tmux >/dev/null 2>&1 && tmux list-sessions >/dev/null 2>&1; then
+  tmux source-file "$out" >/dev/null 2>&1 || true
+fi
