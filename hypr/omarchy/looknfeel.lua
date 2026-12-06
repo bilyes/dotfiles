@@ -81,7 +81,7 @@ o.window({ class = "^(Tor Browser)", title = "(.*)(Tor Browser)$" }, {
 
 -- eDP-1 owns global ids 1-10 and HDMI-A-1 owns 11-20, so a static
 -- `workspace = "4"` would create a guest workspace on the other monitor.
-hl.on("window.open", function(window)
+hl.on("window.open_early", function(window)
     if not window or not window.address then return end
 
     local slot
@@ -95,13 +95,11 @@ hl.on("window.open", function(window)
     if not monitor then return end
 
     local address = "address:" .. window.address
-    hl.timer(function()
-        hl.dispatch(hl.dsp.window.move({
-            window = address,
-            workspace = tostring(o.workspaces.workspace_id(monitor, slot)),
-            follow = false,
-        }))
-    end, { type = "oneshot", timeout = 1 })
+    hl.dispatch(hl.dsp.window.move({
+        window = address,
+        workspace = tostring(o.workspaces.workspace_id(monitor, slot)),
+        follow = false,
+    }))
 end)
 
 o.window("^(qalculate-gtk)$", { float = true })
