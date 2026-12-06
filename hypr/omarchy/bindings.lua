@@ -7,6 +7,14 @@ o.bind("SUPER + E", "File manager", { omarchy = "files" })
 -- Launcher, dictation, lock, capture
 o.rebind("SUPER + SPACE", "Toggle dictation", "omarchy dictation toggle")
 o.rebind("ALT + SPACE", "Omarchy menu", { menu = "root" })
+
+o.rebind("SUPER + C", "Clipboard history (Keystroke)",
+  "omarchy-shell shell toggle omarchy.menu '{\"scope\":\"clipboard\",\"title\":\"Clipboard\"}'")
+
+o.bind("SUPER + ALT + O", "Pop window out (float & pin)", "omarchy-hyprland-window-pop")
+o.rebind("SUPER + O", "File search (Keystroke)",
+  "omarchy-shell shell toggle omarchy.menu '{\"scope\":\"files\",\"title\":\"Files\"}'")
+
 o.bind("XF86HomePage", "Toggle dictation", "omarchy dictation toggle", { locked = true })
 o.bind("CTRL + ALT + L", "Lock system", "omarchy-system-lock")
 o.rebind("SUPER + P", "Screenshot", "omarchy-capture-screenshot")
@@ -18,10 +26,15 @@ o.rebind("SUPER + L", "Focus right", hl.dsp.focus({ direction = "right" }))
 o.rebind("SUPER + J", "Focus down", hl.dsp.focus({ direction = "down" }))
 o.rebind("SUPER + K", "Focus up", hl.dsp.focus({ direction = "up" }))
 
--- Preserve Omarchy actions displaced by the rebinds above.
-o.bind("SUPER + SHIFT + J", "Toggle window split", hl.dsp.layout("togglesplit"))
-o.bind("SUPER + SHIFT + L", "Cycle workspace layout", "omarchy-hyprland-workspace-layout-toggle")
-o.bind("SUPER + SHIFT + K", "Keybindings", { menu = "learn.keybindings" })
+-- Move the focused window across the split divider in the given direction:
+-- out of the opposite split and into the one named by the key.
+o.bind("SUPER + SHIFT + H", "Move window to left split", hl.dsp.window.move({ direction = "left" }))
+o.rebind("SUPER + SHIFT + L", "Move window to right split", hl.dsp.window.move({ direction = "right" }))
+o.rebind("SUPER + SHIFT + J", "Move window to bottom split", hl.dsp.window.move({ direction = "down" }))
+o.rebind("SUPER + SHIFT + K", "Move window to top split", hl.dsp.window.move({ direction = "up" }))
+
+-- Keybindings reference (was SUPER + SHIFT + K, before that SUPER + K).
+o.bind("SUPER + F1", "Keybindings", { menu = "learn.keybindings" })
 
 -- Toggle floating and center in one press (two binds run top-to-bottom; nil description
 -- keeps the centering half out of the keybindings menu).
