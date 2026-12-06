@@ -89,6 +89,19 @@ if $omarchy && [[ -d "$DOTFILES/hypr/omarchy" ]]; then
     done
 fi
 
+# On Omarchy, install hooks into ~/.config/omarchy/hooks/ and generate
+# derived theme files so they exist before the next theme switch.
+if $omarchy && [[ -d "$DOTFILES/omarchy/hooks" ]]; then
+    for src in "$DOTFILES"/omarchy/hooks/*.d/*; do
+        [[ -f "$src" ]] || continue
+        rel="${src#"$DOTFILES/omarchy/hooks/"}"
+        ensure_link "$src" "$CONFIG_HOME/omarchy/hooks/$rel"
+    done
+    if [[ -x "$CONFIG_HOME/omarchy/hooks/theme-set.d/tmux-bar" ]]; then
+        "$CONFIG_HOME/omarchy/hooks/theme-set.d/tmux-bar" || true
+    fi
+fi
+
 # Install the Bibata cursor theme uwsm/env references (Bibata-Modern-Classic).
 if [[ "$(uname -s)" == "Linux" ]]; then
     yay -S --needed --noconfirm bibata-cursor-theme-bin || die "failed to install bibata-cursor-theme-bin"
