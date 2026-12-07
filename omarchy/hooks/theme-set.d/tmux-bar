@@ -23,6 +23,9 @@ yellow=$(get yellow);         : "${yellow:=$(get color3)}"
 magenta=$(get magenta);       : "${magenta:=$(get color5)}"
 bright_black=$(get bright_black); : "${bright_black:=$(get color8)}"
 
+# tmux format strings (#{E:@bar_*}) re-expand # sequences, so escape # as ##.
+tmux_hex() { printf '##%s' "${1#"#"}"; }
+
 mkdir -p "$(dirname "$out")"
 cat >"$out" <<EOF
 # vim:set ft=tmux:
@@ -30,21 +33,21 @@ cat >"$out" <<EOF
 # Maps Omarchy colors to the @bar_* roles used by tmux/status/bar.conf.
 set -g @bar_palette "omarchy"
 
-set -g @bar_bg "$background"
-set -g @bar_surface "$selection"
-set -g @bar_surface_strong "$selection"
-set -g @bar_text "$foreground"
-set -g @bar_text_dim "$muted"
-set -g @bar_muted "$bright_black"
-set -g @bar_on_muted "$background"
-set -g @bar_accent "$accent"
-set -g @bar_on_accent "$background"
-set -g @bar_highlight "$magenta"
-set -g @bar_on_highlight "$background"
-set -g @bar_notice "$yellow"
-set -g @bar_on_notice "$background"
-set -g @bar_alert "$red"
-set -g @bar_on_alert "$background"
+set -g @bar_bg "$(tmux_hex "$background")"
+set -g @bar_surface "$(tmux_hex "$selection")"
+set -g @bar_surface_strong "$(tmux_hex "$selection")"
+set -g @bar_text "$(tmux_hex "$foreground")"
+set -g @bar_text_dim "$(tmux_hex "$muted")"
+set -g @bar_muted "$(tmux_hex "$bright_black")"
+set -g @bar_on_muted "$(tmux_hex "$background")"
+set -g @bar_accent "$(tmux_hex "$accent")"
+set -g @bar_on_accent "$(tmux_hex "$background")"
+set -g @bar_highlight "$(tmux_hex "$magenta")"
+set -g @bar_on_highlight "$(tmux_hex "$background")"
+set -g @bar_notice "$(tmux_hex "$yellow")"
+set -g @bar_on_notice "$(tmux_hex "$background")"
+set -g @bar_alert "$(tmux_hex "$red")"
+set -g @bar_on_alert "$(tmux_hex "$background")"
 EOF
 
 # Apply to running tmux server.
