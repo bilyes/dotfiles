@@ -48,6 +48,11 @@ set -g @bar_notice "$(tmux_hex "$yellow")"
 set -g @bar_on_notice "$(tmux_hex "$background")"
 set -g @bar_alert "$(tmux_hex "$red")"
 set -g @bar_on_alert "$(tmux_hex "$background")"
+
+set -g mode-style "bg=#${magenta#"#"},fg=#${background#"#"}"
+set -g message-style "bg=#${selection#"#"},fg=#${foreground#"#"}"
+set -g message-command-style "bg=#${selection#"#"},fg=#${foreground#"#"}"
+set -g clock-mode-colour "#${accent#"#"}"
 EOF
 
 # Apply to running tmux server.
